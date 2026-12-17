@@ -1,0 +1,64 @@
+{
+ "tamano": 640,
+ "zoom": 1,
+ "calidad": 10,
+ "pll": 80,
+ "exposicion": 591,
+ "ganancia": 8,
+ "umbral": 0,
+ "diferencia": 30,
+ "contraste": 25,
+ "juntar_px": 5,
+ "area_min": 3,
+ "tam_max": 0.12,
+ "invertir_x": false,
+ "invertir_y": false,
+ "voltear_v": true,
+ "voltear_h": false,
+ "esquinas": [
+  [
+   -0.053,
+   0.003
+  ],
+  [
+   1.107,
+   -0.06
+  ],
+  [
+   1.122,
+   0.96
+  ],
+  [
+   -0.062,
+   0.927
+  ]
+ ],
+ "aspecto": 1.6,
+ "canon": [
+  -0.0,
+  0.0
+ ],
+ "fijas": [
+  [
+   328.6,
+   91.6,
+   6.0
+  ],
+  [
+   267.3,
+   116.9,
+   6.0
+  ],
+  [
+   279.2,
+   104.8,
+   6.0
+  ],
+  [
+   231.3,
+   120.7,
+   6.0
+  ]
+ ],
+ "grabar_al_abrir": true
+}

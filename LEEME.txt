@@ -1,0 +1,50 @@
+CAMARA DEL ARMA CON 4 LUCES - programa de deteccion (version del 17/12/2026)
+===========================================================================
+
+Que hay en este zip
+-------------------
+firmware_esp32\camara_4luces\camara_4luces.ino
+    Firmware de la placa ESP32-S3 + camara OV5640. La placa NO detecta: envia la imagen (JPEG) por USB
+    y los eventos del gatillo (GPIO14). Basado en firmware_panel_fw del repositorio simulador-de-tiro.
+    Apaga los LEDs de colores de la placa (GPIO48 y GPIO38). El motor vibrador queda apagado.
+
+firmware_esp32\camara_4luces\compilado\
+    camara_4luces.ino.merged.bin  -> imagen completa, se graba en la direccion 0x0 (lo mas simple)
+    camara_4luces.ino.bin, .bootloader.bin, .partitions.bin, boot_app0.bin -> las partes por separado
+
+prueba_4luces\prueba_4luces.py
+    Programa de la PC (Python + OpenCV + Tk). Recibe la imagen, detecta los 4 puntos de luz rojos
+    (cada uno = 3 LEDs juntos) en las esquinas de la pantalla, calcula la perspectiva y la mira.
+    Muestra la imagen real de la camara, graba las pruebas y guarda sus ajustes en prueba_4luces.json.
+
+prueba_4luces\Prueba-4-luces.bat
+    Abre el programa. Espera encontrar el Python del simulador en ..\python\pythonw.exe
+    (copiar la carpeta prueba_4luces dentro de la carpeta del simulador).
+
+prueba_4luces\prueba_4luces.json
+    Ajustes actuales: 640x480 sin zoom, ganancia 8, exposicion 591, imagen volteada arriba/abajo,
+    union de luces 5 px, posicion de los 4 LEDs en la pared, luces fijas aprendidas.
+
+prueba_4luces\informe_supervisor_fable.md
+    Revision del supervisor (Fable 5.2) con el seguimiento: que se verifico, que se corrigio,
+    que se descarto y que falta.
+
+No incluye las grabaciones (434 MB con fotos de la sala).
+
+Cargar el firmware en la placa
+------------------------------
+Con Arduino CLI (placa en COM9; cerrar antes el simulador y el programa de prueba):
+  arduino-cli compile -b "esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB" --output-dir build camara_4luces
+  arduino-cli upload  -p COM9 -b "esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB" --input-dir build camara_4luces
+O con esptool y el archivo ya compilado:
+  esptool --chip esp32s3 --port COM9 write-flash 0x0 camara_4luces.ino.merged.bin
+
+IMPORTANTE: con este firmware cargado, el simulador (que usa el firmware arma_esp32) NO funciona con la placa.
+Para volver: cargar firmware_esp32\arma_esp32 desde la carpeta del simulador.
+
+Estado
+------
+Funciona bien con el fusil quieto y en movimiento (con las 4 esquinas, temblor de la mira 0,4-0,7 mm).
+Pendiente segun el informe: medir la punteria real con calibracion (boton "Calibrar" + disparo al centro),
+reconexion automatica de la placa, gatillo leido una vez por cuadro (~64 ms), camara a 16 cuadros/s,
+tapar con negro mate la parte del fusil que refleja los LEDs de la pared.
